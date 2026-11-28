@@ -1,0 +1,37 @@
+[
+  {
+    "member_id": "GQH001",
+    "name": "Ishaan Verma",
+    "partner": "PartnerX",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQH002",
+    "name": "Kavya Rao",
+    "partner": "PartnerX",
+    "language": "hi",
+    "consent": true
+  },
+  {
+    "member_id": "GQH003",
+    "name": "Tarun Bose",
+    "partner": "PartnerX",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQH004",
+    "name": "Neha Joshi",
+    "partner": "PartnerY",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQH005",
+    "name": "Omar Khan",
+    "partner": "PartnerY",
+    "language": "en",
+    "consent": false
+  }
+]
