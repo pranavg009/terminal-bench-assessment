@@ -1,6 +1,6 @@
-# GOQii HealthEngage: Terminal-Bench custom task
+# HealthEngage: Terminal-Bench custom task
 
-A custom [Terminal-Bench](https://www.tbench.ai) task, built for the GOQii AI Product Engineer interview, that mirrors a real HealthEngage workflow: turning wearable data into member insights while respecting consent, privacy and coach escalation.
+A custom [Terminal-Bench](https://www.tbench.ai) task, built for the GOQii AI Product Engineer Assessment, that mirrors a real HealthEngage workflow: turning wearable data into member insights while respecting consent, privacy and coach escalation.
 
 **Task ID:** `member-engagement`
 **Author:** Pranav Gupta
