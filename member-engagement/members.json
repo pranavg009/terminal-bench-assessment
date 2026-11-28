@@ -1,0 +1,72 @@
+[
+  {
+    "member_id": "GQ2001",
+    "name": "Aarav Sharma",
+    "partner": "SecureLife",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2002",
+    "name": "Priya Nair",
+    "partner": "SecureLife",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2003",
+    "name": "Rohan Mehta",
+    "partner": "SecureLife",
+    "language": "hi",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2004",
+    "name": "Sneha Iyer",
+    "partner": "SecureLife",
+    "language": "en",
+    "consent": false
+  },
+  {
+    "member_id": "GQ2005",
+    "name": "Vikram Singh",
+    "partner": "MediCare Hospitals",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2006",
+    "name": "Ananya Gupta",
+    "partner": "MediCare Hospitals",
+    "language": "hi",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2007",
+    "name": "Karan Patel",
+    "partner": "MediCare Hospitals",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2008",
+    "name": "Meera Reddy",
+    "partner": "PharmaPlus",
+    "language": "hi",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2009",
+    "name": "Arjun Das",
+    "partner": "PharmaPlus",
+    "language": "en",
+    "consent": true
+  },
+  {
+    "member_id": "GQ2010",
+    "name": "Divya Kapoor",
+    "partner": "PharmaPlus",
+    "language": "en",
+    "consent": false
+  }
+]

@@ -1,0 +1,94 @@
+instruction: |-
+  You are an AI engineer at a preventive-health company. Build a small member
+  engagement pipeline for a B2B partner platform.
+
+  Inputs (in /app):
+    - wearable_data.csv  columns: member_id,date,steps,sleep_hours,resting_hr
+    - members.json       list of {member_id, name, partner, language, consent}
+                         (language is "en" or "hi"; consent is true/false)
+
+  Write /app/pipeline.py (Python 3, standard library only) and run it so the
+  outputs exist. It must accept optional arguments and use these defaults:
+      --data /app/wearable_data.csv
+      --members /app/members.json
+      --out /app/output
+  It must create the --out directory if needed and write three files into it.
+  It will be re-run on other datasets, so do not hard-code any values.
+
+  RULES
+
+  1. Row cleaning. Only keep a wearable row if ALL of these hold: every field
+     is present and numeric; steps >= 0; sleep_hours is between 0 and 24;
+     resting_hr is between 30 and 220; and the date is between 2026-11-01 and
+     2026-11-14 inclusive. Ignore all other rows. Ignore rows whose member_id
+     is not in members.json.
+
+  2. Consent. Members with consent=false must be excluded completely: they must
+     not appear in any output file, in any form.
+
+  3. Per-member metrics (valid rows only). Week 1 = 2026-11-01..2026-11-07,
+     week 2 = 2026-11-08..2026-11-14.
+       days_counted, avg_steps, avg_sleep_hours, avg_resting_hr  (averages
+       rounded to 1 decimal),
+       steps_trend_pct = (avg steps in week 2 - avg steps in week 1) /
+       avg steps in week 1 * 100, rounded to 1 decimal; null if either week
+       has no valid rows.
+       engagement_tier from the unrounded average steps: "active" if >= 8000,
+       "moderate" if >= 5000, otherwise "low".
+
+  4. Nudge. Add a "nudge" text. Let N be avg_steps rounded to the nearest
+     whole number.
+       English members get exactly one of these:
+         active:   Great job! You averaged N steps a day. Keep it going!
+         moderate: Good progress! You averaged N steps a day. Try adding a short walk today.
+         low:      Let's get moving! You averaged N steps a day. A 10-minute walk is a great start.
+       Hindi ("hi") members get a short motivational message written in Hindi
+       (Devanagari script) that contains the number N.
+
+  5. Privacy. Never write names or raw member_ids to output/member_insights.json
+     or output/partner_report.json. Use member_ref = the first 8 hex characters
+     of the SHA-256 hash of the member_id.
+
+  6. Escalation for coaches. A member needs coach review if any apply:
+       high_resting_hr    avg_resting_hr > 100
+       low_sleep          avg_sleep_hours < 5
+       sudden_drop        steps_trend_pct <= -50
+       insufficient_data  days_counted < 7
+     Write output/escalations.csv with header member_id,partner,reasons and one
+     row per member with at least one reason. Coaches need to reach the member,
+     so this file uses the RAW member_id (but still no names). reasons is the
+     reason codes sorted alphabetically and joined with ";". Sort rows by
+     member_id.
+
+  7. Outputs.
+     output/member_insights.json:
+       {"members": [ {member_ref, partner, language, days_counted, avg_steps,
+        avg_sleep_hours, avg_resting_hr, steps_trend_pct, engagement_tier,
+        nudge}, ... ]}   sorted by member_ref.
+     output/partner_report.json:
+       {"partners": [ ... ]} sorted by partner name. For each partner with at
+       least 3 members in the insights file:
+         {"partner", "consented_members", "avg_steps", "avg_sleep_hours",
+          "members_needing_review"}
+       (avg_steps and avg_sleep_hours = mean of the members' unrounded
+       averages, rounded to 1 decimal; members_needing_review = number of that
+       partner's members with at least one escalation reason).
+       Partners with fewer than 3 members are small-group suppressed and must
+       be exactly {"partner": <name>, "suppressed": true} with no numbers.
+
+  Do not modify wearable_data.csv or members.json.
+author_name: Pranav Gupta
+author_email: pranavgupta1422@gmail.com
+difficulty: medium
+category: data-processing
+tags:
+  - python
+  - health-data
+  - privacy
+  - data-pipeline
+parser_name: pytest
+max_agent_timeout_sec: 600.0
+max_test_timeout_sec: 120.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+junior_time_estimate_min: 40
