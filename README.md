@@ -71,7 +71,7 @@ uv run tb run --agent oracle --task-id member-engagement --livestream
 
 # 2) run a real agent
 export GROQ\_API\_KEY=...        # or the key for the model of your choice
-uv run tb run --agent terminus --model groq/llama-3.3-70b-versatile \\
+uv run tb run --agent terminus --model groq/openai/gpt-oss-120b \\
   --task-id member-engagement --livestream
 ```
 
@@ -83,10 +83,3 @@ uv run tb run --agent terminus --model groq/llama-3.3-70b-versatile \\
 |Real agent|terminus / *groq/openai/gpt-oss-120b*|11/11 tests passed, 100% accuracy (1 trial)|
 
 See `evidence/` for `results.json` and screenshots.
-
-## Notes and limitations
-
-* Results are from a single trial per run, so they say nothing about how reliably a model solves the task.
-* A strong model solved it on the first attempt, so the difficulty is medium rather than hard. Natural ways to make it harder: duplicate records, timezone handling, a stricter audit log.
-* Built with AI assistance (Claude); I reviewed the rules, ran the validation above and can explain every design decision.
-
