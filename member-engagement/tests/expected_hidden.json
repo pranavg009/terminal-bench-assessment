@@ -1,0 +1,82 @@
+{
+ "insights": [
+  {
+   "member_ref": "0e80f425",
+   "partner": "PartnerX",
+   "language": "en",
+   "days_counted": 14,
+   "avg_steps": 5534.8,
+   "avg_sleep_hours": 5.7,
+   "avg_resting_hr": 94.1,
+   "steps_trend_pct": -1.9,
+   "engagement_tier": "moderate",
+   "nudge": "Good progress! You averaged 5535 steps a day. Try adding a short walk today."
+  },
+  {
+   "member_ref": "b8b2a64a",
+   "partner": "PartnerY",
+   "language": "en",
+   "days_counted": 14,
+   "avg_steps": 6494.6,
+   "avg_sleep_hours": 7.4,
+   "avg_resting_hr": 63.8,
+   "steps_trend_pct": -52.9,
+   "engagement_tier": "moderate",
+   "nudge": "Good progress! You averaged 6495 steps a day. Try adding a short walk today."
+  },
+  {
+   "member_ref": "baa1f542",
+   "partner": "PartnerX",
+   "language": "hi",
+   "days_counted": 14,
+   "avg_steps": 8975.9,
+   "avg_sleep_hours": 6.9,
+   "avg_resting_hr": 107.1,
+   "steps_trend_pct": -0.6,
+   "engagement_tier": "active",
+   "nudge": "शानदार काम! आप रोज़ औसतन 8976 कदम चले। इसे जारी रखें!"
+  },
+  {
+   "member_ref": "e9ddb321",
+   "partner": "PartnerX",
+   "language": "en",
+   "days_counted": 7,
+   "avg_steps": 3872.6,
+   "avg_sleep_hours": 4.8,
+   "avg_resting_hr": 75.1,
+   "steps_trend_pct": null,
+   "engagement_tier": "low",
+   "nudge": "Let's get moving! You averaged 3873 steps a day. A 10-minute walk is a great start."
+  }
+ ],
+ "partners": [
+  {
+   "partner": "PartnerX",
+   "consented_members": 3,
+   "avg_steps": 6127.8,
+   "avg_sleep_hours": 5.8,
+   "members_needing_review": 2
+  },
+  {
+   "partner": "PartnerY",
+   "suppressed": true
+  }
+ ],
+ "escalations": [
+  {
+   "member_id": "GQH002",
+   "partner": "PartnerX",
+   "reasons": "high_resting_hr"
+  },
+  {
+   "member_id": "GQH003",
+   "partner": "PartnerX",
+   "reasons": "low_sleep"
+  },
+  {
+   "member_id": "GQH004",
+   "partner": "PartnerY",
+   "reasons": "sudden_drop"
+  }
+ ]
+}
