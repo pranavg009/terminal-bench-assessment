@@ -79,8 +79,8 @@ uv run tb run --agent terminus --model groq/llama-3.3-70b-versatile \\
 
 |Run|Agent / model|Result|
 |-|-|-|
-|Oracle (reference solution)|oracle|*fill in, e.g. 11/11 tests passed*|
-|Real agent|terminus / *fill in model*|11/11 tests passed, 100% accuracy (1 trial)|
+|Oracle (reference solution)|oracle|*11/11 tests passed*|
+|Real agent|terminus / *groq/openai/gpt-oss-120b*|11/11 tests passed, 100% accuracy (1 trial)|
 
 See `evidence/` for `results.json` and screenshots.
 
